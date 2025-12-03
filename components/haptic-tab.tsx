@@ -1,17 +1,24 @@
 import { BottomTabBarButtonProps } from '@react-navigation/bottom-tabs';
-import { PlatformPressable } from '@react-navigation/elements';
+import { Pressable } from 'react-native';
 import * as Haptics from 'expo-haptics';
 
-export function HapticTab(props: BottomTabBarButtonProps) {
+/**
+ * Un înlocuitor pentru butonul de tab care adaugă feedback haptic (o vibrație scurtă)
+ * la apăsare, înainte de a executa navigația.
+ */
+export function HapticTab({ onPress, ...rest }: BottomTabBarButtonProps) {
   return (
-    <PlatformPressable
-      {...props}
-      onPressIn={(ev) => {
-        if (process.env.EXPO_OS === 'ios') {
-          // Add a soft haptic feedback when pressing down on the tabs.
-          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    <Pressable
+      {...rest} // Aplicăm restul proprietăților (style, accessibilityRole, etc.)
+      onPress={(e) => {
+        // 1. Executăm feedback-ul haptic
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+
+        // 2. Apelăm funcția originală onPress, care se ocupă de navigație.
+        // Verificăm dacă `onPress` există înainte de a-l apela.
+        if (onPress) {
+          onPress(e);
         }
-        props.onPressIn?.(ev);
       }}
     />
   );
