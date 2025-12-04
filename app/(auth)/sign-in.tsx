@@ -209,20 +209,20 @@ const SignIn = () => {
           />
 
           {/* --- Separator și Buton Google --- */}
-          <View className="flex-row items-center my-5">
-            <View className="flex-1 h-px bg-border dark:bg-darkBorder" />
-            <Text className="mx-4 text-textSecondary dark:text-darkTextSecondary">OR</Text>
-            <View className="flex-1 h-px bg-border dark:bg-darkBorder" />
-          </View>
+          {/*<View className="flex-row items-center my-5">*/}
+          {/*  <View className="flex-1 h-px bg-border dark:bg-darkBorder" />*/}
+          {/*  <Text className="mx-4 text-textSecondary dark:text-darkTextSecondary">OR</Text>*/}
+          {/*  <View className="flex-1 h-px bg-border dark:bg-darkBorder" />*/}
+          {/*</View>*/}
 
-          <CustomButton
-            title="Continue with Google"
-            onPress={handleGoogleSignIn}
-            isLoading={isGoogleLoading}
-            disabled={isLoading || isGoogleLoading}
-            className="w-full bg-blue-500" // Poți schimba stilul
-            // icon={<Image source={images.googleIcon} className="w-5 h-5 mr-2" />} // Exemplu de iconiță
-          />
+          {/*<CustomButton*/}
+          {/*  title="Continue with Google"*/}
+          {/*  onPress={handleGoogleSignIn}*/}
+          {/*  isLoading={isGoogleLoading}*/}
+          {/*  disabled={isLoading || isGoogleLoading}*/}
+          {/*  className="w-full bg-blue-500" // Poți schimba stilul*/}
+          {/*  // icon={<Image source={images.googleIcon} className="w-5 h-5 mr-2" />} // Exemplu de iconiță*/}
+          {/*/>*/}
 
           <View className="flex-row justify-center mt-8 pt-4 border-t border-border dark:border-darkBorder">
             <Text className="text-sm font-inter-regular text-textSecondary dark:text-darkTextSecondary">

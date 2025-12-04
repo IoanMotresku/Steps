@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, FlatList } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity } from 'react-native';
 
 import { useUserStore, StepHistoryEntry } from '@/store/userStore';
 import { colors } from '@/styles/theme';
@@ -48,27 +48,18 @@ const HistoryItem = ({ item, goal }: { item: StepHistoryEntry; goal: number }) =
 
 const HistoryScreen = () => {
   const { stepHistory, dailyStepGoal } = useUserStore();
+  const [period, setPeriod] = React.useState<'week' | 'month' | 'year'>('week');
 
-  // Generăm DOAR ultimele 7 zile. Simplu și stabil.
-  const chartData = React.useMemo(() => {
-    const dates = [];
-    const DAYS_TO_LOAD = 7;
-
-    for (let i = 0; i < DAYS_TO_LOAD; i++) {
-      const date = new Date();
-      date.setDate(date.getDate() - i);
-      const dateString = date.toISOString().split('T')[0];
-
-      const entry = stepHistory.find(e => e.date === dateString);
-      dates.push(entry || { date: dateString, steps: 0 });
-    }
-    return dates;
-  }, [stepHistory]);
+  // Sortăm istoricul o singură dată pentru listă, cel mai recent primul.
+  const sortedHistory = React.useMemo(() =>
+    [...stepHistory].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()),
+    [stepHistory]
+  );
 
   return (
     <Screen>
       <FlatList
-        data={chartData}
+        data={sortedHistory}
         keyExtractor={(item) => item.date}
         renderItem={({ item }) => <HistoryItem item={item} goal={dailyStepGoal} />}
         contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 24 }}
@@ -76,14 +67,31 @@ const HistoryScreen = () => {
         ListHeaderComponent={
           <>
             <Text className="text-2xl font-bold mt-6 mb-1 text-textPrimary dark:text-darkTextPrimary">
-              Istoric Săptămânal
+              Istoric
             </Text>
             <Text className="text-sm mb-6 text-textSecondary dark:text-darkTextSecondary">
-              Performanța ta în ultimele 7 zile
+              Performanța ta în timp
             </Text>
 
-            {/* Graficul simplificat */}
-            <HistoryChart data={chartData} dailyGoal={dailyStepGoal} />
+            {/* Butoane Filtre */}
+            {/*<View className="flex-row bg-gray-100 dark:bg-slate-800 p-1 rounded-lg mb-4">*/}
+            {/*  {(['week', 'month', 'year'] as const).map((p) => {*/}
+            {/*    return (*/}
+            {/*      <TouchableOpacity*/}
+            {/*        key={p}*/}
+            {/*        onPress={() => setPeriod(p)}*/}
+            {/*        className="flex-1 items-center px-3 py-1.5 rounded-md" // Static className*/}
+            {/*      >*/}
+            {/*        <Text className="text-xs font-semibold capitalize text-gray-500 dark:text-gray-400"> /!* Static className *!/*/}
+            {/*          {p === 'week' ? 'Săpt.' : p === 'month' ? 'Lună' : 'An'}*/}
+            {/*        </Text>*/}
+            {/*      </TouchableOpacity>*/}
+            {/*    );*/}
+            {/*  })}*/}
+            {/*</View>*/}
+
+{/* Graficul primește acum toate datele și perioada selectată */}
+            <HistoryChart data={stepHistory} dailyGoal={dailyStepGoal} period={period} />
 
             <Text className="text-lg font-bold mt-8 mb-4 text-textPrimary dark:text-darkTextPrimary">
               Detalii pe zile

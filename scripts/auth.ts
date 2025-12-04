@@ -24,6 +24,8 @@ export interface LoginResponse {
   profileImageUrl: string | null;
   dailyStepGoal: number;
   stepHistory: object; // Adăugăm istoricul
+  height: number | null;
+  weight: number | null;
 }
 
 /**
@@ -108,6 +110,8 @@ export async function login(
       profileImageUrl: userData.profileImageUrl,
       dailyStepGoal: userData.dailyStepGoal || 10000, // Fallback
       stepHistory: userData.stepHistory || {}, // Returnăm și istoricul
+      height: userData.height || null,
+      weight: userData.weight || null,
     };
 
   } catch (error: any) {
